@@ -1,27 +1,31 @@
-import 'dotenv/config';
-
-import express from 'express';
-import mongoose from 'mongoose';
-import cors from 'cors';
-
+import "dotenv/config";
+import express from "express";
+import mongoose from "mongoose";
+import cors from "cors";
+import session from "express-session";
+import Hello from "./Hello";
+const CONNECTION_STRING =
+  process.env.DATABASE_CONNECTION_STRING ||
+  "mongodb://127.0.0.1:27017/booktracker";
+await mongoose.connect(CONNECTION_STRING);
 const app = express();
-const PORT = process.env.PORT || 4000;
-
-app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
+app.use(cors({
+  credentials: true,
+  origin: process.env.CLIENT_URL || "http://localhost:3000",
+}));
+const sessionOptions: session.SessionOptions = {
+  secret: process.env.SESSION_SECRET || "booktracker",
+  resave: false,
+  saveUninitialized: false,
+};
+if (process.env.SERVER_ENV !== "development") {
+  sessionOptions.proxy = true;
+  sessionOptions.cookie = {
+    sameSite: "none",
+    secure: true,
+  };
+}
+app.use(session(sessionOptions));
 app.use(express.json());
-
-app.get('/', (req, res) => {
-  res.send('Book tracker API is running');
-});
-
-mongoose
-  .connect(process.env.MONGO_URI)
-  .then(() => {
-    console.log('Connected to MongoDB');
-    app.listen(PORT, () => {
-      console.log(`Server running at http://localhost:${PORT}`);
-    });
-  })
-  .catch((err) => {
-    console.error('MongoDB connection failed:', err.message);
-  });
+Hello(app);
+app.listen(process.env.PORT || 4000);
