@@ -1,0 +1,82 @@
+[
+  {
+    "_id": "1",
+    "username": "admin",
+    "password": "admin123",
+    "firstName": "Ada",
+    "lastName": "Admin",
+    "email": "ada@example.com",
+    "phone": "555-0100",
+    "bio": "Keeping Book Tracker friendly and spam-free.",
+    "role": "ADMIN",
+    "adminSince": "2026-11-30",
+    "permissions": ["MANAGE_USERS", "MODERATE_REVIEWS"]
+  },
+  {
+    "_id": "2",
+    "username": "mara_writes",
+    "password": "mara123",
+    "firstName": "Mara",
+    "lastName": "Quill",
+    "email": "mara@example.com",
+    "phone": "555-0200",
+    "bio": "Novelist. I write slow-burn mysteries set by the sea.",
+    "role": "AUTHOR",
+    "penName": "M. J. Quill",
+    "website": "https://example.com/mjquill",
+    "verified": true
+  },
+  {
+    "_id": "3",
+    "username": "theo_pages",
+    "password": "theo123",
+    "firstName": "Theo",
+    "lastName": "Brandt",
+    "email": "theo@example.com",
+    "phone": "555-0201",
+    "bio": "Science fiction author and part-time astronomer.",
+    "role": "AUTHOR",
+    "penName": "T. R. Brandt",
+    "website": "https://example.com/trbrandt",
+    "verified": false
+  },
+  {
+    "_id": "4",
+    "username": "bookworm_jo",
+    "password": "jo123",
+    "firstName": "Jo",
+    "lastName": "Rivera",
+    "email": "jo@example.com",
+    "phone": "555-0300",
+    "bio": "Always reading three books at once.",
+    "role": "READER",
+    "favoriteGenre": "Fantasy",
+    "readingGoal": 40
+  },
+  {
+    "_id": "5",
+    "username": "sam_reads",
+    "password": "sam123",
+    "firstName": "Sam",
+    "lastName": "Okafor",
+    "email": "sam@example.com",
+    "phone": "555-0301",
+    "bio": "Mysteries on weekdays, history on weekends.",
+    "role": "READER",
+    "favoriteGenre": "Mystery",
+    "readingGoal": 25
+  },
+  {
+    "_id": "6",
+    "username": "lena_lit",
+    "password": "lena123",
+    "firstName": "Lena",
+    "lastName": "Park",
+    "email": "lena@example.com",
+    "phone": "555-0302",
+    "bio": "Classic literature fan and book club organizer.",
+    "role": "READER",
+    "favoriteGenre": "Classics",
+    "readingGoal": 12
+  }
+]
