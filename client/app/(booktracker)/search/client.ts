@@ -8,7 +8,11 @@ export type GoogleBook = {
     title: string;
     authors?: string[];
     description?: string;
-    imageLinks?: { thumbnail?: string };
+    publisher?: string;
+    publishedDate?: string;
+    pageCount?: number;
+    categories?: string[];
+    imageLinks?: { thumbnail?: string; small?: string; medium?: string };
   };
 };
 

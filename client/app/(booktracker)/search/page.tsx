@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import * as client from "./client";
+import BookCard from "./BookCard";
 
 export default function Search() {
   const [query, setQuery] = useState("");
@@ -16,6 +17,9 @@ export default function Search() {
     <div id="wd-search-screen">
       <h1 className="mb-4 text-2xl font-semibold">Search</h1>
 
+      <label htmlFor="wd-search-input" className="mb-1 block font-medium">
+        Search books
+      </label>
       <div className="flex gap-2">
         <input
           id="wd-search-input"
@@ -34,11 +38,14 @@ export default function Search() {
         </button>
       </div>
 
-      <ul className="mt-4">
+      <div
+        id="wd-search-results"
+        className="mt-6 grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8"
+      >
         {books.map((book) => (
-          <li key={book.id}>{book.volumeInfo.title}</li>
+          <BookCard key={book.id} book={book} />
         ))}
-      </ul>
+      </div>
     </div>
   );
 }
