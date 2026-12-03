@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 import cors from "cors";
 import session from "express-session";
 import Hello from "./Hello";
+import UserRoutes from "./BookTracker/Users/routes";
 const CONNECTION_STRING =
   process.env.DATABASE_CONNECTION_STRING ||
   "mongodb://127.0.0.1:27017/booktracker";
@@ -27,5 +28,6 @@ if (process.env.SERVER_ENV !== "development") {
 }
 app.use(session(sessionOptions));
 app.use(express.json());
+UserRoutes(app);
 Hello(app);
 app.listen(process.env.PORT || 4000);

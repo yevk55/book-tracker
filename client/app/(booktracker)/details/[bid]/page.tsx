@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
 import * as client from "../../search/client";
+import Breadcrumb from "./Breadcrumb";
 
 export default function Details() {
   const { bid } = useParams();
@@ -37,6 +38,7 @@ export default function Details() {
 
   return (
     <div id="wd-details-screen" className="mx-auto max-w-4xl">
+      <Breadcrumb title={info.title} />
       <div className="flex flex-col gap-6 sm:flex-row">
         {cover ? (
           <Image
