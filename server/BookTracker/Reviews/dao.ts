@@ -1,0 +1,34 @@
+import model from "./model";
+import { v4 as uuidv4 } from "uuid";
+
+export default function ReviewsDao() {
+  function findReviewsForBook(bookId) {
+    return model.find({ book: bookId }).populate("user");
+  }
+  function findReviewsForUser(userId) {
+    return model.find({ user: userId }).populate("book");
+  }
+  function createReview(review) {
+    const newReview = { ...review, _id: uuidv4() };
+    return model.create(newReview);
+  }
+  function updateReview(reviewId, reviewUpdates) {
+    return model.updateOne({ _id: reviewId }, { $set: reviewUpdates });
+  }
+  function deleteReview(reviewId) {
+    return model.deleteOne({ _id: reviewId });
+  }
+  function findLatestReviews(limit) {
+    return model
+      .find()
+      .sort({ createdAt: -1 })
+      .limit(limit)
+      .populate("user")
+      .populate("book");
+  }
+  return {
+    findReviewsForBook, findReviewsForUser,
+    createReview, updateReview, deleteReview,
+    findLatestReviews,
+  };
+}

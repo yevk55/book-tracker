@@ -5,6 +5,8 @@ import { useParams } from "next/navigation";
 import Image from "next/image";
 import * as client from "../../search/client";
 import Breadcrumb from "./Breadcrumb";
+import ShelfButtons from "./ShelfButtons";
+import Reviews from "./Reviews";
 
 export default function Details() {
   const { bid } = useParams();
@@ -35,6 +37,14 @@ export default function Details() {
     ?.replace(/<br\s*\/?>|<\/p>/gi, "\n")
     .replace(/<[^>]+>/g, "")
     .trim();
+
+  // The same book info is saved in our database before shelving or reviewing.
+  const cachedBook = {
+    _id: bookId,
+    title: info.title,
+    authors: info.authors,
+    thumbnail: cover,
+  };
 
   return (
     <div id="wd-details-screen" className="mx-auto max-w-4xl">
@@ -70,6 +80,8 @@ export default function Details() {
             <dt className="font-medium">Categories</dt>
             <dd className="m-0">{info.categories?.join(", ") ?? "None listed"}</dd>
           </dl>
+
+          <ShelfButtons book={cachedBook} />
         </div>
       </div>
 
@@ -77,6 +89,8 @@ export default function Details() {
       <p id="wd-details-description" className="m-0 whitespace-pre-line">
         {description || "No description available."}
       </p>
+
+      <Reviews book={cachedBook} />
     </div>
   );
 }
