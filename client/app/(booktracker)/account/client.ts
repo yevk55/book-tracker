@@ -61,3 +61,24 @@ export const deleteUser = async (userId: string) => {
   const response = await axios.delete(`${USERS_API}/${userId}`);
   return response.data;
 };
+
+export const findFollowing = async (uid: string) => {
+  const response = await axiosWithCredentials.get(`${USERS_API}/${uid}/following`);
+  return response.data;
+};
+export const findFollowers = async (uid: string) => {
+  const response = await axiosWithCredentials.get(`${USERS_API}/${uid}/followers`);
+  return response.data;
+};
+export const followUser = async (followeeId: string) => {
+  const response = await axiosWithCredentials.post(
+    `${USERS_API}/current/following/${followeeId}`,
+  );
+  return response.data;
+};
+export const unfollowUser = async (followeeId: string) => {
+  const response = await axiosWithCredentials.delete(
+    `${USERS_API}/current/following/${followeeId}`,
+  );
+  return response.data;
+};

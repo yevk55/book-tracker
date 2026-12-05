@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useAccountContext } from "../../account/AccountContext";
 import { useReviewsStore, type Review } from "../../store/reviewsStore";
 import ReviewControlButtons from "./ReviewControlButtons";
@@ -24,9 +25,12 @@ export default function ReviewItem({
   return (
     <li className="wd-review mb-3 rounded border border-stone-300 bg-white p-3">
       <div className="flex items-center justify-between">
-        <span className="wd-review-user font-semibold">
+        <Link
+          href={`/profile/${reviewerId}`}
+          className="wd-review-user font-semibold hover:underline"
+        >
           {reviewer?.username ?? "Unknown reader"}
-        </span>
+        </Link>
         {isMine && !review.editing && (
           <ReviewControlButtons reviewId={review._id} onRemoveReview={onRemoveReview} />
         )}

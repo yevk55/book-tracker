@@ -1,7 +1,9 @@
 import UsersDao from "./dao";
+import FollowsDao from "../Follows/dao";
 
 export default function UserRoutes(app) {
   const dao = UsersDao();
+  const followsDao = FollowsDao();
 
   const signup = async (req, res) => {
     const existing = await dao.findUserByUsername(req.body.username);
@@ -57,6 +59,15 @@ export default function UserRoutes(app) {
 
   const findUserById = async (req, res) => {
     const user = await dao.findUserById(req.params.userId);
+    // email and phone are private. only the user themself or an admin sees them
+    // clearing them here only changes what's sent. nothing is saved.
+    const currentUser = req.session["currentUser"];
+    const canSeePrivate =
+      currentUser && (currentUser._id === req.params.userId || currentUser.role === "ADMIN");
+    if (user && !canSeePrivate) {
+      user.email = undefined;
+      user.phone = undefined;
+    }
     res.json(user);
   };
 
@@ -69,16 +80,67 @@ export default function UserRoutes(app) {
     const { userId } = req.params;
     const userUpdates = req.body;
     await dao.updateUser(userId, userUpdates);
+    const updatedUser = await dao.findUserById(userId);
     const currentUser = req.session["currentUser"];
     if (currentUser && currentUser._id === userId) {
-      req.session["currentUser"] = { ...currentUser, ...userUpdates };
+      req.session["currentUser"] = updatedUser;
     }
-    res.json(currentUser);
+    res.json(updatedUser);
   };
 
   const deleteUser = async (req, res) => {
     const status = await dao.deleteUser(req.params.userId);
     res.json(status);
+  };
+
+  const findFollowing = async (req, res) => {
+    let { uid } = req.params;
+    if (uid === "current") {
+      const currentUser = req.session["currentUser"];
+      if (!currentUser) {
+        res.sendStatus(401);
+        return;
+      }
+      uid = currentUser._id;
+    }
+    const users = await followsDao.findFollowing(uid);
+    res.json(users);
+  };
+
+  const findFollowers = async (req, res) => {
+    let { uid } = req.params;
+    if (uid === "current") {
+      const currentUser = req.session["currentUser"];
+      if (!currentUser) {
+        res.sendStatus(401);
+        return;
+      }
+      uid = currentUser._id;
+    }
+    const users = await followsDao.findFollowers(uid);
+    res.json(users);
+  };
+
+  const followUser = async (req, res) => {
+    let { uid, followeeId } = req.params;
+    if (uid === "current") {
+      uid = req.session["currentUser"]._id;
+    }
+    if (uid === followeeId) {
+      res.status(400).json({ message: "You can't follow yourself" });
+      return;
+    }
+    const status = await followsDao.followUser(uid, followeeId);
+    res.send(status);
+  };
+
+  const unfollowUser = async (req, res) => {
+    let { uid, followeeId } = req.params;
+    if (uid === "current") {
+      uid = req.session["currentUser"]._id;
+    }
+    const status = await followsDao.unfollowUser(uid, followeeId);
+    res.send(status);
   };
 
   app.post("/api/users/signup", signup);
@@ -90,4 +152,8 @@ export default function UserRoutes(app) {
   app.get("/api/users/:userId", findUserById);
   app.put("/api/users/:userId", updateUser);
   app.delete("/api/users/:userId", deleteUser);
+  app.get("/api/users/:uid/following", findFollowing);
+  app.get("/api/users/:uid/followers", findFollowers);
+  app.post("/api/users/:uid/following/:followeeId", followUser);
+  app.delete("/api/users/:uid/following/:followeeId", unfollowUser);
 }

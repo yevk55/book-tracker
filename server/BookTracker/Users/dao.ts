@@ -21,8 +21,12 @@ export default function UsersDao() {
       ],
     });
   };
-  const updateUser = (userId, user) =>
-    model.updateOne({ _id: userId }, { $set: user });
+
+  const updateUser = (userId, user) => {
+    const { role, ...updates } = user;
+    const filter = role ? { _id: userId, role } : { _id: userId };
+    return model.updateOne(filter, { $set: updates });
+  };
   const deleteUser = (userId) => model.deleteOne({ _id: userId });
   return {
     createUser,
