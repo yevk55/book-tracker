@@ -13,7 +13,6 @@ export default function BookRoutes(app) {
   const saveBook = async (req, res) => {
     const { bookId } = req.params;
     const book = { ...req.body, _id: bookId };
-    delete book.claimedBy;
     const status = await dao.saveBook(book);
     res.send(status);
   };
@@ -23,19 +22,6 @@ export default function BookRoutes(app) {
     const currentUser = req.session["currentUser"];
     if (!currentUser) {
       res.sendStatus(401);
-      return;
-    }
-    if (currentUser.role !== "AUTHOR") {
-      res.status(403).json({ message: "Only authors can claim books" });
-      return;
-    }
-    const book = await dao.findBookById(bookId);
-    if (!book) {
-      res.sendStatus(404);
-      return;
-    }
-    if (book.claimedBy && book.claimedBy !== currentUser._id) {
-      res.status(400).json({ message: "Another author already claimed this book" });
       return;
     }
     const status = await dao.claimBook(bookId, currentUser._id);

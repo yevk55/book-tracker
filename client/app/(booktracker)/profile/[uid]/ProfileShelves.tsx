@@ -17,8 +17,7 @@ type Shelves = Record<ShelfStatus, CachedBook[]>;
 const findShelves = async (userId: string) => {
   const shelves: Shelves = { WANT_TO_READ: [], READING: [], READ: [] };
   for (const shelf of SHELVES) {
-    const books = await client.findBooksForUserByStatus(userId, shelf.status);
-    shelves[shelf.status] = books.filter((b: CachedBook | null) => b);
+    shelves[shelf.status] = await client.findBooksForUserByStatus(userId, shelf.status);
   }
   return shelves;
 };

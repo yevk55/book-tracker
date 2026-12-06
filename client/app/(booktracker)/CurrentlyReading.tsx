@@ -11,8 +11,7 @@ export default function CurrentlyReading() {
 
   useEffect(() => {
     const fetchReading = async () => {
-      const reading = await client.findBooksForUserByStatus("current", "READING");
-      setBooks(reading.filter((b: CachedBook | null) => b));
+      setBooks(await client.findBooksForUserByStatus("current", "READING"));
     };
     void fetchReading();
   }, []);

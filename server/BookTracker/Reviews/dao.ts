@@ -2,17 +2,14 @@ import model from "./model";
 import { v4 as uuidv4 } from "uuid";
 
 export default function ReviewsDao() {
-  function findReviewById(reviewId) {
-    return model.findById(reviewId);
-  }
   function findReviewsForBook(bookId) {
-    return model.find({ book: bookId }).populate("user", "-email -phone");
+    return model.find({ book: bookId }).populate("user");
   }
   function findReviewsForBooks(bookIds) {
     return model
       .find({ book: { $in: bookIds } })
       .sort({ createdAt: -1 })
-      .populate("user", "-email -phone")
+      .populate("user")
       .populate("book");
   }
   function findReviewsForUser(userId) {
@@ -36,11 +33,11 @@ export default function ReviewsDao() {
       .find()
       .sort({ createdAt: -1 })
       .limit(limit)
-      .populate("user", "-email -phone")
+      .populate("user")
       .populate("book");
   }
   return {
-    findReviewById, findReviewsForBook, findReviewsForBooks, findReviewsForUser,
+    findReviewsForBook, findReviewsForBooks, findReviewsForUser,
     createReview, updateReview, deleteReview,
     findLatestReviews, deleteReviewsForUser,
   };
