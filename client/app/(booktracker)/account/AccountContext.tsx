@@ -17,7 +17,6 @@ export type User = {
   //author
   penName?: string;
   website?: string;
-  verified?: boolean;
   //admin
   adminSince?: string;
   permissions?: string[];

@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { useAccountContext } from "../account/AccountContext";
 import * as client from "../books/client";
 import type { CachedBook } from "../books/client";
-import ShelfBookCard from "../books/ShelfBookCard";
 import AuthorReviews from "./AuthorReviews";
 
 export default function Author() {
@@ -47,11 +47,7 @@ export default function Author() {
         <p className="m-0 text-stone-500">Loading…</p>
       ) : books.length === 0 ? (
         <p className="m-0 text-stone-500">
-          You haven&apos;t claimed any books yet.{" "}
-          <Link href="/search" className="text-emerald-800 hover:underline">
-            Search for one of yours
-          </Link>{" "}
-          and press Claim this book.
+          You haven&apos;t claimed any books yet.
         </p>
       ) : (
         <>
@@ -60,7 +56,32 @@ export default function Author() {
             className="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-4"
           >
             {books.map((book) => (
-              <ShelfBookCard key={book._id} book={book} />
+              <div
+                key={book._id}
+                className="wd-shelf-book overflow-hidden rounded-lg border border-stone-200 bg-white shadow-sm"
+              >
+                <Link href={`/details/${book._id}`} className="block text-stone-900 no-underline">
+                  {book.thumbnail ? (
+                    <Image
+                      src={book.thumbnail}
+                      width={128}
+                      height={192}
+                      alt={`Cover of ${book.title}`}
+                      className="block aspect-[2/3] h-auto w-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex aspect-[2/3] w-full items-center justify-center bg-stone-200 text-sm text-stone-500">
+                      No cover
+                    </div>
+                  )}
+                  <div className="p-2">
+                    <h5 className="m-0 truncate text-sm font-semibold">{book.title}</h5>
+                    <p className="m-0 mt-0.5 truncate text-xs text-stone-600">
+                      {book.authors?.join(", ") ?? "Unknown author"}
+                    </p>
+                  </div>
+                </Link>
+              </div>
             ))}
           </div>
           <h2 className="mt-8 mb-2 text-xl font-semibold">Reviews of your books</h2>

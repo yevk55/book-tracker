@@ -25,8 +25,7 @@ export const readerSchema = new mongoose.Schema(
 export const authorSchema = new mongoose.Schema(
     {
         penName: String,
-        website: String,
-        verified: Boolean
+        website: String
     }
 );
 

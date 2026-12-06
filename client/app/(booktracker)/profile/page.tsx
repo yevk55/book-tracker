@@ -21,12 +21,6 @@ export default function Profile() {
     }
   }, [currentUser, router]);
 
-  const signout = async () => {
-    await client.signout();
-    setCurrentUser(null);
-    router.push("/login");
-  };
-
   const updateProfile = async () => {
     if (!profile) return;
     const user = await client.updateUser(profile);
@@ -136,14 +130,6 @@ export default function Profile() {
           className="cursor-pointer rounded bg-emerald-900 px-3 py-1.5 text-amber-50 hover:bg-emerald-800"
         >
           Update
-        </button>
-        <button
-          type="button"
-          onClick={signout}
-          id="wd-profile-signout-btn"
-          className="cursor-pointer rounded border border-red-300 bg-white px-3 py-1.5 text-red-700 hover:bg-red-50"
-        >
-          Sign out
         </button>
       </div>
     </div>

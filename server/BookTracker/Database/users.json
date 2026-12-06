@@ -23,8 +23,7 @@
     "bio": "Novelist. I write slow-burn mysteries set by the sea.",
     "role": "AUTHOR",
     "penName": "M. J. Quill",
-    "website": "https://example.com/mjquill",
-    "verified": true
+    "website": "https://example.com/mjquill"
   },
   {
     "_id": "3",
@@ -37,8 +36,7 @@
     "bio": "Science fiction author and part-time astronomer.",
     "role": "AUTHOR",
     "penName": "T. R. Brandt",
-    "website": "https://example.com/trbrandt",
-    "verified": false
+    "website": "https://example.com/trbrandt"
   },
   {
     "_id": "4",

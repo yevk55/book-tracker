@@ -98,12 +98,6 @@ export default function BookRoutes(app) {
     res.json(books);
   };
 
-  const findUsersForBook = async (req, res) => {
-    const { bookId } = req.params;
-    const users = await shelvesDao.findUsersForBook(bookId);
-    res.json(users);
-  };
-
   app.get("/api/books/:bookId", findBookById);
   app.put("/api/books/:bookId", saveBook);
   app.put("/api/books/:bookId/claim", claimBook);
@@ -112,5 +106,4 @@ export default function BookRoutes(app) {
   app.post("/api/users/:uid/books/:bookId", shelveBook);
   app.put("/api/users/:uid/books/:bookId", updateShelfStatus);
   app.delete("/api/users/:uid/books/:bookId", unshelveBook);
-  app.get("/api/books/:bookId/users", findUsersForBook);
 }

@@ -17,8 +17,12 @@ export default function BooksDao() {
   function findBooksClaimedBy(userId) {
     return model.find({ claimedBy: userId });
   }
+  // Frees every book this author claimed.
+  function unclaimBooksForUser(userId) {
+    return model.updateMany({ claimedBy: userId }, { $unset: { claimedBy: "" } });
+  }
   return {
     findBookById, saveBook,
-    claimBook, findBooksClaimedBy,
+    claimBook, findBooksClaimedBy, unclaimBooksForUser,
   };
 }

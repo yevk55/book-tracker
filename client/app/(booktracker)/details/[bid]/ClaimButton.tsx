@@ -31,11 +31,7 @@ export default function ClaimButton({ book }: { book: CachedBook }) {
   const onClaim = async () => {
     if (!currentUser || claimedBy) return;
     await client.saveBook(book);
-    try {
-      await client.claimBook(book._id);
-    } catch {
-      // Another author claimed it first; reload shows that.
-    }
+    await client.claimBook(book._id);
     await reload();
   };
 

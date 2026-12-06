@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import { FaUserCircle } from "react-icons/fa";
 import { useAccountContext, type User } from "../../account/AccountContext";
 import * as client from "../../account/client";
@@ -14,18 +14,10 @@ export default function PublicProfile() {
   const { uid } = useParams();
   const userId = String(uid);
   const { currentUser } = useAccountContext();
-  const router = useRouter();
   // undefined = still loading, null = no user with this id.
   const [user, setUser] = useState<User | null | undefined>(undefined);
   const [following, setFollowing] = useState<User[]>([]);
   const [followers, setFollowers] = useState<User[]>([]);
-
-  // Your own profile is edited on /profile.
-  useEffect(() => {
-    if (currentUser && currentUser._id === userId) {
-      router.push("/profile");
-    }
-  }, [currentUser, userId, router]);
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -65,7 +57,10 @@ export default function PublicProfile() {
         <div className="wd-name text-2xl font-semibold">
           {user.firstName} {user.lastName}
         </div>
-        <FollowButton userId={userId} onChange={fetchFollowers} />
+        {/* You can't follow yourself. */}
+        {currentUser?._id !== userId && (
+          <FollowButton userId={userId} onChange={fetchFollowers} />
+        )}
         <br />
         <b>Username:</b> <span className="wd-username">{user.username}</span>
         <br />

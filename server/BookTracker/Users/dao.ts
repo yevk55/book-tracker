@@ -27,9 +27,6 @@ export default function UsersDao() {
     const filter = role ? { _id: userId, role } : { _id: userId };
     return model.updateOne(filter, { $set: updates });
   };
-  // role is the discriminator key, so Mongoose only lets it change with this option.
-  const updateUserRole = (userId, role) =>
-    model.updateOne({ _id: userId }, { $set: { role } }, { overwriteDiscriminatorKey: true });
   const deleteUser = (userId) => model.deleteOne({ _id: userId });
   return {
     createUser,
@@ -40,7 +37,6 @@ export default function UsersDao() {
     findUsersByRole,
     findUsersByPartialName,
     updateUser,
-    updateUserRole,
     deleteUser,
   };
 }

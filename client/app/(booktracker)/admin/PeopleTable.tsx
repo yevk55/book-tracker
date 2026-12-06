@@ -20,7 +20,6 @@ export default function PeopleTable({
             <th className="p-2">Name</th>
             <th className="p-2">Username</th>
             <th className="p-2">Role</th>
-            <th className="p-2">Email</th>
           </tr>
         </thead>
         <tbody>
@@ -43,7 +42,6 @@ export default function PeopleTable({
                 </Link>
               </td>
               <td className="wd-role p-2">{user.role}</td>
-              <td className="wd-email p-2">{user.email}</td>
             </tr>
           ))}
         </tbody>

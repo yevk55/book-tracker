@@ -2,12 +2,14 @@ import UsersDao from "./dao";
 import FollowsDao from "../Follows/dao";
 import ReviewsDao from "../Reviews/dao";
 import ShelvesDao from "../Shelves/dao";
+import BooksDao from "../Books/dao";
 
 export default function UserRoutes(app) {
   const dao = UsersDao();
   const followsDao = FollowsDao();
   const reviewsDao = ReviewsDao();
   const shelvesDao = ShelvesDao();
+  const booksDao = BooksDao();
 
   // Sends 401 or 403 and returns false unless an admin is logged in.
   const requireAdmin = (req, res) => {
@@ -94,12 +96,6 @@ export default function UserRoutes(app) {
     res.json(user);
   };
 
-  const createUser = async (req, res) => {
-    if (!requireAdmin(req, res)) return;
-    const user = await dao.createUser(req.body);
-    res.json(user);
-  };
-
   const updateUser = async (req, res) => {
     const { userId } = req.params;
     const currentUser = req.session["currentUser"];
@@ -112,21 +108,13 @@ export default function UserRoutes(app) {
       res.status(403).json({ message: "You can only edit your own profile" });
       return;
     }
-    const { role: newRole, ...userUpdates } = req.body;
     const existing = await dao.findUserById(userId);
     if (!existing) {
       res.sendStatus(404);
       return;
     }
-    // Only an admin can change someone's role.
-    if (newRole && newRole !== existing.role) {
-      if (!isAdmin) {
-        res.status(403).json({ message: "Only admins can change roles" });
-        return;
-      }
-      await dao.updateUserRole(userId, newRole);
-    }
-    await dao.updateUser(userId, { ...userUpdates, role: newRole ?? existing.role });
+    // Roles are picked at sign up and can't be changed here.
+    await dao.updateUser(userId, { ...req.body, role: existing.role });
     const updatedUser = await dao.findUserById(userId);
     if (currentUser._id === userId) {
       req.session["currentUser"] = updatedUser;
@@ -136,15 +124,12 @@ export default function UserRoutes(app) {
 
   const deleteUser = async (req, res) => {
     if (!requireAdmin(req, res)) return;
-    if (req.session["currentUser"]._id === req.params.userId) {
-      res.status(400).json({ message: "You can't delete yourself" });
-      return;
-    }
     const { userId } = req.params;
     // Also remove what belongs to them, so nothing points to a missing user.
     await reviewsDao.deleteReviewsForUser(userId);
     await shelvesDao.deleteShelvesForUser(userId);
     await followsDao.deleteFollowsForUser(userId);
+    await booksDao.unclaimBooksForUser(userId);
     const status = await dao.deleteUser(userId);
     res.json(status);
   };
@@ -204,7 +189,6 @@ export default function UserRoutes(app) {
   app.post("/api/users/signout", signout);
   app.get("/api/users/profile", profile);
   app.get("/api/users", findAllUsers);
-  app.post("/api/users", createUser);
   app.get("/api/users/:userId", findUserById);
   app.put("/api/users/:userId", updateUser);
   app.delete("/api/users/:userId", deleteUser);

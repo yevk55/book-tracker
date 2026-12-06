@@ -71,10 +71,6 @@ export const findLatestReviews = async (limit: number) => {
 };
 
 // shelves
-export const findBooksForUser = async (uid: string) => {
-  const response = await axiosWithCredentials.get(`${USERS_API}/${uid}/books`);
-  return response.data;
-};
 export const findBooksForUserByStatus = async (uid: string, status: ShelfStatus) => {
   const response = await axiosWithCredentials.get(
     `${USERS_API}/${uid}/books?status=${status}`,
@@ -99,9 +95,5 @@ export const unshelveBook = async (bookId: string) => {
   const response = await axiosWithCredentials.delete(
     `${USERS_API}/current/books/${bookId}`,
   );
-  return response.data;
-};
-export const findUsersForBook = async (bookId: string) => {
-  const response = await axios.get(`${BOOKS_API}/${bookId}/users`);
   return response.data;
 };
