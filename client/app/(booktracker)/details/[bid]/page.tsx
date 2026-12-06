@@ -32,14 +32,11 @@ export default function Details() {
     info.imageLinks?.thumbnail
   )?.replace("http://", "https://");
 
-  // Google's descriptions contain HTML tags (<p>, <br>, <b>). Turn line
-  // breaks into new lines and remove the other tags, so only text shows.
   const description = info.description
     ?.replace(/<br\s*\/?>|<\/p>/gi, "\n")
     .replace(/<[^>]+>/g, "")
     .trim();
 
-  // The same book info is saved in our database before shelving or reviewing.
   const cachedBook = {
     _id: bookId,
     title: info.title,

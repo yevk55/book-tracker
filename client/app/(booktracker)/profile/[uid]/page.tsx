@@ -14,15 +14,14 @@ export default function PublicProfile() {
   const { uid } = useParams();
   const userId = String(uid);
   const { currentUser } = useAccountContext();
-  // undefined = still loading, null = no user with this id.
-  const [user, setUser] = useState<User | null | undefined>(undefined);
+  const [user, setUser] = useState<User | null>(null);
   const [following, setFollowing] = useState<User[]>([]);
   const [followers, setFollowers] = useState<User[]>([]);
 
   useEffect(() => {
     const fetchUser = async () => {
       const next = await client.findUserById(userId);
-      setUser(next ?? null);
+      setUser(next);
     };
     void fetchUser();
   }, [userId]);
@@ -35,16 +34,12 @@ export default function PublicProfile() {
     void fetchFollows();
   }, [userId]);
 
-  // Called by FollowButton after Follow/Unfollow, like Ch6 Dashboard's onChange.
   const fetchFollowers = async () => {
     setFollowers(await client.findFollowers(userId));
   };
 
-  if (user === undefined) {
+  if (!user) {
     return <p id="wd-public-profile-loading">Loading…</p>;
-  }
-  if (user === null) {
-    return <p id="wd-public-profile-not-found">User not found.</p>;
   }
 
   return (
@@ -57,7 +52,6 @@ export default function PublicProfile() {
         <div className="wd-name text-2xl font-semibold">
           {user.firstName} {user.lastName}
         </div>
-        {/* You can't follow yourself. */}
         {currentUser?._id !== userId && (
           <FollowButton userId={userId} onChange={fetchFollowers} />
         )}

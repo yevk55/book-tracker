@@ -10,8 +10,6 @@ const labelClass = "text-sm font-medium text-stone-600";
 
 export default function Profile() {
   const { currentUser, setCurrentUser } = useAccountContext();
-  // Session has already loaded currentUser before this page shows,
-  // so the form can start with it.
   const [profile, setProfile] = useState<User | null>(currentUser);
   const router = useRouter();
 

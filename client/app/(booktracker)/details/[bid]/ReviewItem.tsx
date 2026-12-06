@@ -16,7 +16,6 @@ export default function ReviewItem({
 }) {
   const { currentUser } = useAccountContext();
   const updateReview = useReviewsStore((state) => state.updateReview);
-  // review.user is the full user after populate, or just the id.
   const reviewer = typeof review.user === "string" ? null : review.user;
   const reviewerId = typeof review.user === "string" ? review.user : review.user._id;
   const isMine = currentUser?._id === reviewerId;

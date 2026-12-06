@@ -27,7 +27,6 @@ export default function AdminReviews() {
   return (
     <ul id="wd-admin-reviews" className="m-0 list-none p-0">
       {reviews.map((review) => {
-        // user and book are full objects after populate.
         const reviewer = typeof review.user === "string" ? null : review.user;
         const book = typeof review.book === "string" ? null : review.book;
         return (

@@ -107,7 +107,6 @@ export default function UserRoutes(app) {
       res.sendStatus(404);
       return;
     }
-    // Roles are picked at sign up and can't be changed here.
     await dao.updateUser(userId, { ...req.body, role: existing.role });
     const updatedUser = await dao.findUserById(userId);
     if (currentUser._id === userId) {
@@ -127,7 +126,6 @@ export default function UserRoutes(app) {
       return;
     }
     const { userId } = req.params;
-    // Also remove what belongs to them, so nothing points to a missing user.
     await reviewsDao.deleteReviewsForUser(userId);
     await shelvesDao.deleteShelvesForUser(userId);
     await followsDao.deleteFollowsForUser(userId);

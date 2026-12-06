@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useAccountContext, type User } from "../../account/AccountContext";
 import * as client from "../../account/client";
 
-// Checks whether the logged-in user follows this user.
 const findIsFollowing = async (userId: string) => {
   const following = await client.findFollowing("current");
   return following.some((u: User) => u._id === userId);

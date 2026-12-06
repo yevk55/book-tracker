@@ -17,7 +17,6 @@ export default function Admin() {
   const [name, setName] = useState("");
   const [uid, setUid] = useState<string | null>(null);
 
-  // Only admins have this page: send everyone else away.
   useEffect(() => {
     if (!currentUser) {
       router.push("/login");
@@ -55,7 +54,6 @@ export default function Admin() {
       await fetchUsers();
     }
   };
-  // After an edit or delete, close the panel and reload the table.
   const closeDetails = async () => {
     setUid(null);
     setRole("");

@@ -15,7 +15,6 @@ export default function Author() {
   const router = useRouter();
   const [books, setBooks] = useState<CachedBook[] | null>(null);
 
-  // Only authors have this page: send everyone else away.
   useEffect(() => {
     if (!currentUser) {
       router.push("/login");
@@ -27,7 +26,7 @@ export default function Author() {
   useEffect(() => {
     if (!isAuthor) return;
     const load = async () => {
-      setBooks(await client.findBooksClaimedBy("current"));
+      setBooks(await client.findMyBooks());
     };
     load();
   }, [isAuthor]);
@@ -43,6 +42,7 @@ export default function Author() {
       <h2 id="wd-author-books-title" className="m-0 mb-2 text-xl font-semibold">
         Your books ({books?.length ?? 0})
       </h2>
+      <hr className="mb-4" />
       {!books ? (
         <p className="m-0 text-stone-500">Loading…</p>
       ) : books.length === 0 ? (
@@ -84,7 +84,6 @@ export default function Author() {
               </div>
             ))}
           </div>
-          <h2 className="mt-8 mb-2 text-xl font-semibold">Reviews of your books</h2>
           <AuthorReviews />
         </>
       )}

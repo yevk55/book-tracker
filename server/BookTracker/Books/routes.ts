@@ -13,7 +13,6 @@ export default function BookRoutes(app) {
   const saveBook = async (req, res) => {
     const { bookId } = req.params;
     const book = { ...req.body, _id: bookId };
-    // Only the claim route may set who wrote a book.
     delete book.claimedBy;
     const status = await dao.saveBook(book);
     res.send(status);

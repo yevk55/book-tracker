@@ -29,8 +29,8 @@ export const claimBook = async (bookId: string) => {
   );
   return response.data;
 };
-export const findBooksClaimedBy = async (uid: string) => {
-  const response = await axiosWithCredentials.get(`${USERS_API}/${uid}/claimed-books`);
+export const findMyBooks = async () => {
+  const response = await axiosWithCredentials.get(`${USERS_API}/current/claimed-books`);
   return response.data;
 };
 
@@ -53,8 +53,8 @@ export const findReviewsForUser = async (uid: string) => {
   const response = await axios.get(`${USERS_API}/${uid}/reviews`);
   return response.data;
 };
-export const findReviewsForClaimedBooks = async (uid: string) => {
-  const response = await axiosWithCredentials.get(`${USERS_API}/${uid}/claimed-books/reviews`);
+export const findMyBooksReviews = async () => {
+  const response = await axiosWithCredentials.get(`${USERS_API}/current/claimed-books/reviews`);
   return response.data;
 };
 export const updateReview = async (review: {

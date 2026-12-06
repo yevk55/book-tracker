@@ -6,7 +6,6 @@ import * as client from "./client";
 import BookCard from "./BookCard";
 
 export default function SearchBooks() {
-  // The search lives in the URL (/search?criteria=...), so a reload shows the same results.
   const searchParams = useSearchParams();
   const criteria = searchParams.get("criteria") ?? "";
   const router = useRouter();

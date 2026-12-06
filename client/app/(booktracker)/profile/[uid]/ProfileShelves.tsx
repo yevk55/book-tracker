@@ -14,12 +14,10 @@ const SHELVES: { status: ShelfStatus; label: string }[] = [
 
 type Shelves = Record<ShelfStatus, CachedBook[]>;
 
-// Loads all three shelves for this user.
 const findShelves = async (userId: string) => {
   const shelves: Shelves = { WANT_TO_READ: [], READING: [], READ: [] };
   for (const shelf of SHELVES) {
     const books = await client.findBooksForUserByStatus(userId, shelf.status);
-    // A shelf whose book was never saved comes back as null, so skip those.
     shelves[shelf.status] = books.filter((b: CachedBook | null) => b);
   }
   return shelves;

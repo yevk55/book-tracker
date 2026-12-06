@@ -12,7 +12,6 @@ const SHELVES: { status: ShelfStatus; label: string }[] = [
   { status: "READ", label: "Read" },
 ];
 
-// Checks each shelf and returns the one this book is on, or null.
 const findShelfStatus = async (bookId: string) => {
   for (const shelf of SHELVES) {
     const books = await client.findBooksForUserByStatus("current", shelf.status);

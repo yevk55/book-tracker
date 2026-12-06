@@ -20,7 +20,6 @@ export default function ProfileReviews({ userId }: { userId: string }) {
   return (
     <ul id="wd-profile-reviews" className="m-0 list-none p-0">
       {reviews.map((review) => {
-        // review.book is the full book after populate, or just the id.
         const book = review.book && typeof review.book !== "string" ? review.book : null;
         const bookId = book ? book._id : String(review.book);
         const stars = "★".repeat(review.rating) + "☆".repeat(5 - review.rating);

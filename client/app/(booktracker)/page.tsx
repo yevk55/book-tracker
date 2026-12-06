@@ -27,14 +27,12 @@ export default function Home() {
         Search for books, track what you want to read, are reading and have read, and see what
         other readers think.
       </p>
-      {currentUser && (
-        <>
-          <h2 className="mt-8 mb-2 text-xl font-semibold">Currently reading</h2>
-          <CurrentlyReading />
-        </>
-      )}
+      {currentUser && <CurrentlyReading />}
 
-      <h2 className="mt-8 mb-2 text-xl font-semibold">Latest reviews</h2>
+      <h2 className="mt-8 mb-2 text-xl font-semibold">
+        Latest reviews ({latestReviews?.length ?? 0})
+      </h2>
+      <hr className="mb-4" />
       {!latestReviews ? (
         <p className="m-0 text-stone-500">Loading…</p>
       ) : latestReviews.length === 0 ? (
@@ -42,7 +40,6 @@ export default function Home() {
       ) : (
         <ul id="wd-latest-reviews" className="m-0 list-none p-0">
           {latestReviews.map((review) => {
-            // user and book are full objects after populate.
             const reviewer = typeof review.user === "string" ? null : review.user;
             const book = typeof review.book === "string" ? null : review.book;
             return (

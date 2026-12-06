@@ -17,7 +17,6 @@ export default function ReviewRoutes(app) {
     res.json(reviews);
   };
 
-  // Reviews of every book this author claimed, newest first.
   const findReviewsForClaimedBooks = async (req, res) => {
     let { uid } = req.params;
     if (uid === "current") {
@@ -63,7 +62,6 @@ export default function ReviewRoutes(app) {
       res.status(403).json({ message: "You can only edit your own reviews" });
       return;
     }
-    // Only the rating and text can change, not who wrote it or which book.
     const { rating, text } = req.body;
     const status = await dao.updateReview(req.params.reviewId, { rating, text });
     res.send(status);

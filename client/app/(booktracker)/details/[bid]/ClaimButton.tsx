@@ -5,7 +5,6 @@ import { useAccountContext } from "../../account/AccountContext";
 import * as client from "../../books/client";
 import type { CachedBook } from "../../books/client";
 
-// Returns the id of the author who claimed this book, or null.
 const findClaimedBy = async (bookId: string) => {
   const saved: CachedBook | null = await client.findBookById(bookId);
   return saved?.claimedBy ?? null;
@@ -14,8 +13,7 @@ const findClaimedBy = async (bookId: string) => {
 export default function ClaimButton({ book }: { book: CachedBook }) {
   const { currentUser } = useAccountContext();
   const isAuthor = currentUser?.role === "AUTHOR";
-  // undefined while loading, null when nobody has claimed it.
-  const [claimedBy, setClaimedBy] = useState<string | null | undefined>(undefined);
+  const [claimedBy, setClaimedBy] = useState<string | null>(null);
 
   const reload = async () => {
     setClaimedBy(await findClaimedBy(book._id));
@@ -35,7 +33,7 @@ export default function ClaimButton({ book }: { book: CachedBook }) {
     await reload();
   };
 
-  if (!currentUser || !isAuthor || claimedBy === undefined) return null;
+  if (!currentUser || !isAuthor) return null;
 
   if (claimedBy === currentUser._id) {
     return (
