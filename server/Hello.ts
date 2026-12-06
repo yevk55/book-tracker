@@ -5,7 +5,7 @@ export default function Hello(app: Express) {
     res.send("Life is good!");
   };
   const sayWelcome = (req: Request, res: Response) => {
-    res.send("Welcome to the Book Tracker API!");
+    res.send("Welcome to the MyReads API!");
   };
   app.get("/hello", sayHello);
   app.get("/", sayWelcome);

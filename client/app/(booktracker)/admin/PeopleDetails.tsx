@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FaUserCircle } from "react-icons/fa";
-import { FaCheck, FaPencil } from "react-icons/fa6";
+import { FaCheck, FaUserCircle } from "react-icons/fa";
+import { FaPencil } from "react-icons/fa6";
 import { IoCloseSharp } from "react-icons/io5";
 import type { User } from "../account/AccountContext";
 import * as client from "../account/client";
@@ -21,9 +21,9 @@ export default function PeopleDetails({
   useEffect(() => {
     if (!uid) return;
     const fetchUser = async () => {
-      const next: User = await client.findUserById(uid);
-      setUser(next);
-      setName(`${next?.firstName ?? ""} ${next?.lastName ?? ""}`.trim());
+      const user = await client.findUserById(uid);
+      setUser(user);
+      setName(`${user.firstName ?? ""} ${user.lastName ?? ""}`);
       setEditing(false);
     };
     fetchUser();
@@ -32,8 +32,7 @@ export default function PeopleDetails({
   if (!uid || !user) return null;
 
   const saveUser = async () => {
-    const [firstName, ...rest] = name.split(" ");
-    const lastName = rest.join(" ");
+    const [firstName, lastName] = name.split(" ");
     const updates = { _id: uid, firstName, lastName };
     await client.updateUser(updates);
     setEditing(false);
@@ -58,7 +57,7 @@ export default function PeopleDetails({
         <FaUserCircle className="inline text-6xl text-stone-400" />
       </div>
       <hr className="my-3" />
-      <div className="text-lg font-semibold text-emerald-900">
+      <div className="text-lg font-semibold text-[#33502c]">
         {!editing && (
           <FaPencil
             onClick={() => setEditing(true)}
@@ -104,14 +103,14 @@ export default function PeopleDetails({
         <button
           onClick={onClose}
           type="button"
-          className="wd-cancel cursor-pointer rounded bg-stone-200 px-3 py-1"
+          className="wd-cancel cursor-pointer rounded border-0 bg-stone-200 px-3 py-1"
         >
           Cancel
         </button>
         <button
           onClick={removeUser}
           type="button"
-          className="wd-delete cursor-pointer rounded bg-red-600 px-3 py-1 text-white"
+          className="wd-delete cursor-pointer rounded border-0 bg-red-600 px-3 py-1 text-white"
         >
           Delete
         </button>

@@ -47,11 +47,11 @@ export default function Signin() {
         type="button"
         onClick={signin}
         id="wd-signin-btn"
-        className="rounded bg-emerald-900 px-3 py-1.5 text-amber-50 hover:bg-emerald-800"
+        className="rounded border-0 bg-[#33502c] px-3 py-1.5 text-amber-50 hover:bg-[#416336]"
       >
         Sign in
       </button>
-      <Link href="/register" id="wd-signup-link" className="text-emerald-800 hover:underline">
+      <Link href="/register" id="wd-signup-link" className="text-[#416336] hover:underline">
         Sign up
       </Link>
     </div>

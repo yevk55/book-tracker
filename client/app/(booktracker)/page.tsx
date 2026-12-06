@@ -15,28 +15,28 @@ export default function Home() {
     const fetchLatestReviews = async () => {
       setLatestReviews(await client.findLatestReviews(5));
     };
-    void fetchLatestReviews();
+    fetchLatestReviews();
   }, []);
 
   return (
     <div id="wd-home" className="mx-auto max-w-4xl">
       <h1 id="wd-home-title" className="m-0 text-3xl font-semibold">
-        Book Tracker
+        Home
       </h1>
-      <p className="m-0 mt-2 text-stone-600">
-        Search for books, track what you want to read, are reading and have read, and see what
-        other readers think.
+      <p id="wd-home-description" className="m-0 mt-2 text-xl font-medium text-stone-600">
+        Find books, track your reading, and write reviews.
       </p>
+      <Link href="/team" id="wd-team-link" className="mt-2 inline-block">
+        <span className="text-blue-700 underline">Team and project info</span>
+      </Link>
       {currentUser && <CurrentlyReading />}
 
       <h2 className="mt-8 mb-2 text-xl font-semibold">
-        Latest reviews ({latestReviews?.length ?? 0})
+        Latest reviews
       </h2>
       <hr className="mb-4" />
       {!latestReviews ? (
         <p className="m-0 text-stone-500">Loading…</p>
-      ) : latestReviews.length === 0 ? (
-        <p className="m-0 text-stone-500">No reviews yet.</p>
       ) : (
         <ul id="wd-latest-reviews" className="m-0 list-none p-0">
           {latestReviews.map((review) => {

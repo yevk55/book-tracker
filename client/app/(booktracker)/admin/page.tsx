@@ -67,7 +67,7 @@ export default function Admin() {
       <h1 className="m-0 text-3xl font-semibold">Admin</h1>
       <hr className="my-4" />
 
-      <h2 className="m-0 mb-2 text-xl font-semibold">Users ({users.length})</h2>
+      <h2 className="m-0 mb-2 text-xl font-semibold">Users</h2>
       <div className="mb-2 flex flex-wrap gap-2">
         <input
           value={name}

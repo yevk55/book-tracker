@@ -37,7 +37,7 @@ export default function ClaimButton({ book }: { book: CachedBook }) {
 
   if (claimedBy === currentUser._id) {
     return (
-      <p id="wd-claimed-by-you" className="m-0 mt-3 font-medium text-emerald-900">
+      <p id="wd-claimed-by-you" className="m-0 mt-3 font-medium text-[#33502c]">
         You wrote this ✓
       </p>
     );
@@ -54,7 +54,7 @@ export default function ClaimButton({ book }: { book: CachedBook }) {
       type="button"
       onClick={onClaim}
       id="wd-claim-btn"
-      className="mt-3 cursor-pointer rounded bg-emerald-900 px-3 py-1.5 text-amber-50 hover:bg-emerald-800"
+      className="mt-3 cursor-pointer rounded border-0 bg-[#33502c] px-3 py-1.5 text-amber-50 hover:bg-[#416336]"
     >
       Claim this book
     </button>

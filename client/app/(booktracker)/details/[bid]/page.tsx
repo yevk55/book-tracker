@@ -26,16 +26,9 @@ export default function Details() {
   }
 
   const info = book.volumeInfo;
-  const cover = (
-    info.imageLinks?.medium ??
-    info.imageLinks?.small ??
-    info.imageLinks?.thumbnail
-  )?.replace("http://", "https://");
-
-  const description = info.description
-    ?.replace(/<br\s*\/?>|<\/p>/gi, "\n")
-    .replace(/<[^>]+>/g, "")
-    .trim();
+  const images = info.imageLinks;
+  const image = images?.medium || images?.small || images?.thumbnail;
+  const cover = image?.replace("http://", "https://");
 
   const cachedBook = {
     _id: bookId,
@@ -83,11 +76,6 @@ export default function Details() {
           <ClaimButton book={cachedBook} />
         </div>
       </div>
-
-      <h2 className="mt-8 mb-2 text-xl font-semibold">Description</h2>
-      <p id="wd-details-description" className="m-0 whitespace-pre-line">
-        {description || "No description available."}
-      </p>
 
       <Reviews book={cachedBook} />
     </div>

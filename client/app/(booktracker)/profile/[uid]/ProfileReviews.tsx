@@ -12,16 +12,14 @@ export default function ProfileReviews({ userId }: { userId: string }) {
     const fetchReviews = async () => {
       setReviews(await client.findReviewsForUser(userId));
     };
-    void fetchReviews();
+    fetchReviews();
   }, [userId]);
 
   if (!reviews) return <p className="m-0 text-stone-500">Loading…</p>;
-  if (reviews.length === 0) return <p className="m-0 text-stone-500">No reviews yet</p>;
   return (
     <ul id="wd-profile-reviews" className="m-0 list-none p-0">
       {reviews.map((review) => {
-        const book = review.book && typeof review.book !== "string" ? review.book : null;
-        const bookId = book ? book._id : String(review.book);
+        const book = typeof review.book === "string" ? null : review.book;
         const stars = "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
         return (
           <li
@@ -29,7 +27,7 @@ export default function ProfileReviews({ userId }: { userId: string }) {
             className="wd-profile-review mb-3 rounded border border-stone-300 bg-white p-3"
           >
             <Link
-              href={`/details/${bookId}`}
+              href={`/details/${book?._id}`}
               className="wd-profile-review-book font-semibold hover:underline"
             >
               {book?.title ?? "Unknown book"}

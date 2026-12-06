@@ -57,7 +57,7 @@ export default function ShelfButtons({ book }: { book: CachedBook }) {
 
   if (!currentUser) {
     return (
-      <Link href="/login" id="wd-shelf-login-link" className="mt-4 inline-block text-emerald-800 hover:underline">
+      <Link href="/login" id="wd-shelf-login-link" className="mt-4 inline-block text-[#416336] hover:underline">
         Log in to add this book to your shelves
       </Link>
     );
@@ -73,7 +73,7 @@ export default function ShelfButtons({ book }: { book: CachedBook }) {
           id={`wd-shelf-${shelf.status.toLowerCase()}-btn`}
           className={`cursor-pointer rounded border px-3 py-1.5 ${
             status === shelf.status
-              ? "border-emerald-900 bg-emerald-900 text-amber-50"
+              ? "border-[#33502c] bg-[#33502c] text-amber-50"
               : "border-stone-300 bg-white text-stone-800 hover:bg-stone-100"
           }`}
         >

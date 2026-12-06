@@ -15,7 +15,7 @@ export default function ReviewForm({
 
   if (!currentUser) {
     return (
-      <Link href="/login" id="wd-review-login-link" className="mb-4 inline-block text-emerald-800 hover:underline">
+      <Link href="/login" id="wd-review-login-link" className="mb-4 inline-block text-[#416336] hover:underline">
         Log in to write a review
       </Link>
     );
@@ -29,7 +29,7 @@ export default function ReviewForm({
 
   return (
     <div id="wd-review-form" className="mb-6 flex flex-col gap-2 rounded border border-stone-300 bg-white p-3">
-      <label htmlFor="wd-review-rating" className="text-sm font-medium">
+      <label htmlFor="wd-review-rating" className="sr-only">
         Your rating
       </label>
       <select
@@ -40,7 +40,7 @@ export default function ReviewForm({
       >
         {[5, 4, 3, 2, 1].map((n) => (
           <option key={n} value={n}>
-            {"★".repeat(n)} ({n})
+            {"★".repeat(n)}
           </option>
         ))}
       </select>
@@ -56,7 +56,7 @@ export default function ReviewForm({
         type="button"
         onClick={onPost}
         id="wd-review-post-btn"
-        className="cursor-pointer self-start rounded bg-emerald-900 px-3 py-1.5 text-amber-50 hover:bg-emerald-800"
+        className="cursor-pointer self-start rounded border-0 bg-[#33502c] px-3 py-1.5 text-amber-50 hover:bg-[#416336]"
       >
         Post review
       </button>

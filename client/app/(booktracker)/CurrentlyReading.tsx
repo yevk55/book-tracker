@@ -13,19 +13,17 @@ export default function CurrentlyReading() {
     const fetchReading = async () => {
       setBooks(await client.findBooksForUserByStatus("current", "READING"));
     };
-    void fetchReading();
+    fetchReading();
   }, []);
 
   return (
     <>
       <h2 className="mt-8 mb-2 text-xl font-semibold">
-        Currently reading ({books?.length ?? 0})
+        Currently reading
       </h2>
       <hr className="mb-4" />
       {!books ? (
         <p className="m-0 text-stone-500">Loading…</p>
-      ) : books.length === 0 ? (
-        <p className="m-0 text-stone-500">Nothing on your Reading shelf yet.</p>
       ) : (
         <div
           id="wd-currently-reading"

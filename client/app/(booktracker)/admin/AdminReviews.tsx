@@ -23,7 +23,6 @@ export default function AdminReviews() {
   };
 
   if (!reviews) return <p className="m-0 text-stone-500">Loading…</p>;
-  if (reviews.length === 0) return <p className="m-0 text-stone-500">No reviews yet.</p>;
   return (
     <ul id="wd-admin-reviews" className="m-0 list-none p-0">
       {reviews.map((review) => {

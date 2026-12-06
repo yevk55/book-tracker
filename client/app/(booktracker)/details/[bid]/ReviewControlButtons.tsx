@@ -12,7 +12,7 @@ export default function ReviewControlButtons({
   return (
     <div className="flex items-center gap-3">
       <FaPencilAlt
-        className="wd-review-edit-btn cursor-pointer text-emerald-800"
+        className="wd-review-edit-btn cursor-pointer text-[#416336]"
         onClick={() => editReview(reviewId)}
         title="Edit review"
       />

@@ -47,18 +47,12 @@ export default function Reviews({ book }: { book: CachedBook }) {
     <div id="wd-reviews" className="mt-8">
       <h2 className="mb-2 text-xl font-semibold">Reviews</h2>
       <ReviewForm onAddReview={onAddReview} />
-      {reviews.length === 0 ? (
-        <p id="wd-reviews-empty" className="m-0 text-stone-500">
-          No reviews yet.
-        </p>
-      ) : (
-        <ul id="wd-review-list" className="m-0 list-none p-0">
-          {reviews.map((review) => (
-            <ReviewItem key={review._id} review={review}
-              onRemoveReview={onRemoveReview} onUpdateReview={onUpdateReview} />
-          ))}
-        </ul>
-      )}
+      <ul id="wd-review-list" className="m-0 list-none p-0">
+        {reviews.map((review) => (
+          <ReviewItem key={review._id} review={review}
+            onRemoveReview={onRemoveReview} onUpdateReview={onUpdateReview} />
+        ))}
+      </ul>
     </div>
   );
 }

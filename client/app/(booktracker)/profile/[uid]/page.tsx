@@ -23,7 +23,7 @@ export default function PublicProfile() {
       const next = await client.findUserById(userId);
       setUser(next);
     };
-    void fetchUser();
+    fetchUser();
   }, [userId]);
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export default function PublicProfile() {
       setFollowing(await client.findFollowing(userId));
       setFollowers(await client.findFollowers(userId));
     };
-    void fetchFollows();
+    fetchFollows();
   }, [userId]);
 
   const fetchFollowers = async () => {
@@ -85,7 +85,7 @@ export default function PublicProfile() {
                   href={user.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-emerald-800 underline"
+                  className="text-[#416336] underline"
                 >
                   {user.website}
                 </a>
@@ -107,11 +107,11 @@ export default function PublicProfile() {
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2">
         <div id="wd-profile-following">
-          <h2 className="m-0 mb-2 text-xl font-semibold">Following ({following.length})</h2>
+          <h2 className="m-0 mb-2 text-xl font-semibold">Following</h2>
           <UserList users={following} emptyText="Not following anyone yet" />
         </div>
         <div id="wd-profile-followers">
-          <h2 className="m-0 mb-2 text-xl font-semibold">Followers ({followers.length})</h2>
+          <h2 className="m-0 mb-2 text-xl font-semibold">Followers</h2>
           <UserList users={followers} emptyText="No followers yet" />
         </div>
       </div>

@@ -18,7 +18,7 @@ export default function AuthorReviews() {
   return (
     <>
       <h2 className="mt-8 mb-2 text-xl font-semibold">
-        Reviews of your books ({reviews?.length ?? 0})
+        Reviews of your books
       </h2>
       <hr className="mb-4" />
       {!reviews ? (

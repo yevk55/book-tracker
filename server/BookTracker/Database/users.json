@@ -7,7 +7,7 @@
     "lastName": "Admin",
     "email": "ada@example.com",
     "phone": "555-0100",
-    "bio": "Keeping Book Tracker friendly and spam-free.",
+    "bio": "Keeping MyReads friendly and spam-free.",
     "role": "ADMIN",
     "adminSince": "2026-11-30",
     "permissions": ["MANAGE_USERS", "MODERATE_REVIEWS"]

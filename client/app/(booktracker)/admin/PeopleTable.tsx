@@ -29,7 +29,7 @@ export default function PeopleTable({
                 <button
                   type="button"
                   onClick={() => onSelect(user._id)}
-                  className="wd-select-user cursor-pointer border-0 bg-transparent p-0 text-left font-semibold text-emerald-900 hover:underline"
+                  className="wd-select-user cursor-pointer border-0 bg-transparent p-0 text-left font-semibold text-[#33502c] hover:underline"
                 >
                   <FaUserCircle className="me-2 inline align-middle text-3xl text-stone-400" />
                   <span className="wd-first-name">{user.firstName}</span>{" "}

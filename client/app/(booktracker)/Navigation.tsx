@@ -2,20 +2,15 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { AiOutlineHome, AiOutlineSearch } from "react-icons/ai";
-import {
-  FaArrowRightFromBracket,
-  FaBookOpen,
-  FaPenNib,
-  FaRegCircleUser,
-  FaUserShield,
-} from "react-icons/fa6";
+import { FaHome, FaSearch } from "react-icons/fa";
+import { LiaBookSolid, LiaCogSolid } from "react-icons/lia";
+import { FaArrowRightFromBracket, FaPenNib, FaRegCircleUser } from "react-icons/fa6";
 import { useAccountContext } from "./account/AccountContext";
 import * as client from "./account/client";
 
 const LINKS = [
-  { label: "Home", path: "/", icon: AiOutlineHome },
-  { label: "Search", path: "/search", icon: AiOutlineSearch },
+  { label: "Home", path: "/", icon: FaHome },
+  { label: "Search", path: "/search", icon: FaSearch },
 ];
 
 export default function BookTrackerNavigation() {
@@ -32,7 +27,7 @@ export default function BookTrackerNavigation() {
     links.push({ label: "Author", path: "/author", icon: FaPenNib });
   }
   if (currentUser?.role === "ADMIN") {
-    links.push({ label: "Admin", path: "/admin", icon: FaUserShield });
+    links.push({ label: "Admin", path: "/admin", icon: LiaCogSolid });
   }
 
   const signout = async () => {
@@ -44,18 +39,18 @@ export default function BookTrackerNavigation() {
   return (
     <nav
       id="wd-booktracker-navigation"
-      className="flex items-center justify-between bg-emerald-900 px-4 py-3 text-amber-50"
+      className="flex items-center justify-between bg-[#2c5530] px-4 py-3 text-amber-50"
     >
       <Link
         href="/"
         id="wd-logo-link"
         className="flex items-center gap-2 font-semibold"
       >
-        <FaBookOpen className="text-xl" />
-        Book Tracker
+        <LiaBookSolid className="text-xl" />
+        MyReads
       </Link>
 
-      <div className="flex gap-4">
+      <div className="flex items-center gap-4">
         {links.map((link) => {
           const active =
             link.path === "/"
@@ -76,9 +71,6 @@ export default function BookTrackerNavigation() {
             </Link>
           );
         })}
-      </div>
-
-      <div className="flex items-center gap-4">
         <Link
           href={currentUser ? "/profile" : "/login"}
           id="wd-account-link"

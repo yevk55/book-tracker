@@ -12,7 +12,11 @@ const SHELVES: { status: ShelfStatus; label: string }[] = [
   { status: "READ", label: "Read" },
 ];
 
-type Shelves = Record<ShelfStatus, CachedBook[]>;
+type Shelves = {
+  WANT_TO_READ: CachedBook[];
+  READING: CachedBook[];
+  READ: CachedBook[];
+};
 
 const findShelves = async (userId: string) => {
   const shelves: Shelves = { WANT_TO_READ: [], READING: [], READ: [] };
@@ -29,7 +33,7 @@ export default function ProfileShelves({ userId }: { userId: string }) {
     const fetchShelves = async () => {
       setShelves(await findShelves(userId));
     };
-    void fetchShelves();
+    fetchShelves();
   }, [userId]);
 
   if (!shelves) return <p className="m-0 text-stone-500">Loading…</p>;
@@ -38,7 +42,7 @@ export default function ProfileShelves({ userId }: { userId: string }) {
       {SHELVES.map((shelf) => (
         <div key={shelf.status} className="mb-4">
           <h3 className="m-0 mb-2 text-base font-semibold">
-            {shelf.label} ({shelves[shelf.status].length})
+            {shelf.label}
           </h3>
           {shelves[shelf.status].length === 0 ? (
             <p className="m-0 text-sm text-stone-500">Nothing here yet</p>

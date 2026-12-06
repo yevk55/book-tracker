@@ -40,7 +40,7 @@ export default function Author() {
       <hr className="my-4" />
 
       <h2 id="wd-author-books-title" className="m-0 mb-2 text-xl font-semibold">
-        Your books ({books?.length ?? 0})
+        Your books
       </h2>
       <hr className="mb-4" />
       {!books ? (

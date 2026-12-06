@@ -43,7 +43,7 @@ export default function ReviewItem({
           >
             {[5, 4, 3, 2, 1].map((n) => (
               <option key={n} value={n}>
-                {"★".repeat(n)} ({n})
+                {"★".repeat(n)}
               </option>
             ))}
           </select>
@@ -56,7 +56,7 @@ export default function ReviewItem({
           <button
             type="button"
             onClick={() => onUpdateReview({ ...review, editing: false })}
-            className="wd-review-save-btn cursor-pointer self-start rounded bg-emerald-900 px-3 py-1.5 text-amber-50 hover:bg-emerald-800"
+            className="wd-review-save-btn cursor-pointer self-start rounded border-0 bg-[#33502c] px-3 py-1.5 text-amber-50 hover:bg-[#416336]"
           >
             Save
           </button>

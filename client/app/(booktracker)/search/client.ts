@@ -7,7 +7,6 @@ export type GoogleBook = {
   volumeInfo: {
     title: string;
     authors?: string[];
-    description?: string;
     publisher?: string;
     publishedDate?: string;
     pageCount?: number;
@@ -17,14 +16,15 @@ export type GoogleBook = {
 };
 
 export const searchBooks = async (query: string) => {
-  const { data } = await axios.get(GOOGLE_BOOKS_API, { params: { q: query, key: API_KEY } });
-
-    return data.items ?? [];
+  const response = await axios.get(GOOGLE_BOOKS_API, {
+    params: { q: query, key: API_KEY },
+  });
+  return response.data.items ?? [];
 };
 
 export const findBookById = async (bookId: string) => {
-  const { data } = await axios.get(`${GOOGLE_BOOKS_API}/${bookId}`, { params: { key: API_KEY } });
-  return data;
+  const response = await axios.get(`${GOOGLE_BOOKS_API}/${bookId}`, {
+    params: { key: API_KEY },
+  });
+  return response.data;
 };
-
-

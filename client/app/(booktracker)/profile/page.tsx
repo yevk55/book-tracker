@@ -125,7 +125,7 @@ export default function Profile() {
           type="button"
           onClick={updateProfile}
           id="wd-update-btn"
-          className="cursor-pointer rounded bg-emerald-900 px-3 py-1.5 text-amber-50 hover:bg-emerald-800"
+          className="cursor-pointer rounded border-0 bg-[#33502c] px-3 py-1.5 text-amber-50 hover:bg-[#416336]"
         >
           Update
         </button>

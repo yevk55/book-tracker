@@ -48,7 +48,7 @@ export default function FollowButton({
 
   if (!currentUser) {
     return (
-      <Link href="/login" id="wd-follow-login-link" className="mt-2 inline-block text-emerald-800 hover:underline">
+      <Link href="/login" id="wd-follow-login-link" className="mt-2 inline-block text-[#416336] hover:underline">
         Log in to follow
       </Link>
     );
@@ -56,7 +56,7 @@ export default function FollowButton({
 
   return following ? (
     <div className="mt-2 flex items-center gap-2">
-      <span id="wd-following-label" className="font-medium text-emerald-900">
+      <span id="wd-following-label" className="font-medium text-[#33502c]">
         Following ✓
       </span>
       <button
@@ -73,7 +73,7 @@ export default function FollowButton({
       type="button"
       onClick={onFollow}
       id="wd-follow-btn"
-      className="mt-2 cursor-pointer rounded bg-emerald-900 px-3 py-1.5 text-amber-50 hover:bg-emerald-800"
+      className="mt-2 cursor-pointer rounded border-0 bg-[#33502c] px-3 py-1.5 text-amber-50 hover:bg-[#416336]"
     >
       Follow
     </button>
