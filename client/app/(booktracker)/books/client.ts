@@ -15,6 +15,10 @@ export type CachedBook = {
 export type ShelfStatus = "WANT_TO_READ" | "READING" | "READ";
 
 // books
+export const findBookById = async (bookId: string) => {
+  const response = await axios.get(`${BOOKS_API}/${bookId}`);
+  return response.data;
+};
 export const saveBook = async (book: CachedBook) => {
   const response = await axios.put(`${BOOKS_API}/${book._id}`, book);
   return response.data;
@@ -26,7 +30,7 @@ export const claimBook = async (bookId: string) => {
   return response.data;
 };
 export const findBooksClaimedBy = async (uid: string) => {
-  const response = await axios.get(`${USERS_API}/${uid}/claimed-books`);
+  const response = await axiosWithCredentials.get(`${USERS_API}/${uid}/claimed-books`);
   return response.data;
 };
 
@@ -54,11 +58,11 @@ export const updateReview = async (review: {
   rating?: number;
   text?: string;
 }) => {
-  const response = await axios.put(`${REVIEWS_API}/${review._id}`, review);
+  const response = await axiosWithCredentials.put(`${REVIEWS_API}/${review._id}`, review);
   return response.data;
 };
 export const deleteReview = async (reviewId: string) => {
-  const response = await axios.delete(`${REVIEWS_API}/${reviewId}`);
+  const response = await axiosWithCredentials.delete(`${REVIEWS_API}/${reviewId}`);
   return response.data;
 };
 export const findLatestReviews = async (limit: number) => {

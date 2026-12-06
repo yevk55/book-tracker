@@ -6,6 +6,7 @@ import Image from "next/image";
 import * as client from "../../search/client";
 import Breadcrumb from "./Breadcrumb";
 import ShelfButtons from "./ShelfButtons";
+import ClaimButton from "./ClaimButton";
 import Reviews from "./Reviews";
 
 export default function Details() {
@@ -82,6 +83,7 @@ export default function Details() {
           </dl>
 
           <ShelfButtons book={cachedBook} />
+          <ClaimButton book={cachedBook} />
         </div>
       </div>
 

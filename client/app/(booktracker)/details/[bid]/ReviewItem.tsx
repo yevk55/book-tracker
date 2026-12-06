@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { FaTrash } from "react-icons/fa";
 import { useAccountContext } from "../../account/AccountContext";
 import { useReviewsStore, type Review } from "../../store/reviewsStore";
 import ReviewControlButtons from "./ReviewControlButtons";
@@ -33,6 +34,14 @@ export default function ReviewItem({
         </Link>
         {isMine && !review.editing && (
           <ReviewControlButtons reviewId={review._id} onRemoveReview={onRemoveReview} />
+        )}
+        {/* Admins can remove anyone's review, but only edit their own. */}
+        {!isMine && currentUser?.role === "ADMIN" && (
+          <FaTrash
+            className="wd-review-admin-delete-btn cursor-pointer text-red-600"
+            onClick={() => onRemoveReview(review._id)}
+            title="Delete review"
+          />
         )}
       </div>
       {review.editing ? (

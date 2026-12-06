@@ -31,14 +31,41 @@ export default function ReviewRoutes(app) {
   };
 
   const updateReview = async (req, res) => {
-    const status = await dao.updateReview(
-      req.params.reviewId,
-      req.body,
-    );
+    const currentUser = req.session["currentUser"];
+    if (!currentUser) {
+      res.sendStatus(401);
+      return;
+    }
+    const review = await dao.findReviewById(req.params.reviewId);
+    if (!review) {
+      res.sendStatus(404);
+      return;
+    }
+    if (review.user !== currentUser._id) {
+      res.status(403).json({ message: "You can only edit your own reviews" });
+      return;
+    }
+    // Only the rating and text can change, not who wrote it or which book.
+    const { rating, text } = req.body;
+    const status = await dao.updateReview(req.params.reviewId, { rating, text });
     res.send(status);
   };
 
   const deleteReview = async (req, res) => {
+    const currentUser = req.session["currentUser"];
+    if (!currentUser) {
+      res.sendStatus(401);
+      return;
+    }
+    const review = await dao.findReviewById(req.params.reviewId);
+    if (!review) {
+      res.sendStatus(404);
+      return;
+    }
+    if (review.user !== currentUser._id && currentUser.role !== "ADMIN") {
+      res.status(403).json({ message: "You can only delete your own reviews" });
+      return;
+    }
     const status = await dao.deleteReview(req.params.reviewId);
     res.send(status);
   };

@@ -24,5 +24,9 @@ export default function FollowsDao() {
   function unfollowUser(followerId, followeeId) {
     return model.deleteOne({ follower: followerId, followee: followeeId });
   }
-  return { findFollowing, findFollowers, followUser, unfollowUser };
+  // Removes every follow to or from this user.
+  function deleteFollowsForUser(userId) {
+    return model.deleteMany({ $or: [{ follower: userId }, { followee: userId }] });
+  }
+  return { findFollowing, findFollowers, followUser, unfollowUser, deleteFollowsForUser };
 }

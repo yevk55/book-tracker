@@ -7,7 +7,9 @@ export default function ShelvesDao() {
     return shelves.map((shelf) => shelf.book);
   }
   async function findUsersForBook(bookId) {
-    const shelves = await model.find({ book: bookId }).populate("user");
+    const shelves = await model
+      .find({ book: bookId })
+      .populate("user", "-email -phone");
     return shelves.map((shelf) => shelf.user);
   }
   function shelveBook(userId, bookId, status) {
@@ -25,7 +27,11 @@ export default function ShelvesDao() {
   function unshelveBook(user, book) {
     return model.deleteOne({ user, book });
   }
+  function deleteShelvesForUser(userId) {
+    return model.deleteMany({ user: userId });
+  }
   return {
+    deleteShelvesForUser,
     findBooksForUser, findUsersForBook,
     shelveBook, updateShelfStatus, unshelveBook,
   };

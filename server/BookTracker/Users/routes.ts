@@ -1,11 +1,33 @@
 import UsersDao from "./dao";
 import FollowsDao from "../Follows/dao";
+import ReviewsDao from "../Reviews/dao";
+import ShelvesDao from "../Shelves/dao";
 
 export default function UserRoutes(app) {
   const dao = UsersDao();
   const followsDao = FollowsDao();
+  const reviewsDao = ReviewsDao();
+  const shelvesDao = ShelvesDao();
+
+  // Sends 401 or 403 and returns false unless an admin is logged in.
+  const requireAdmin = (req, res) => {
+    const currentUser = req.session["currentUser"];
+    if (!currentUser) {
+      res.sendStatus(401);
+      return false;
+    }
+    if (currentUser.role !== "ADMIN") {
+      res.status(403).json({ message: "Admins only" });
+      return false;
+    }
+    return true;
+  };
 
   const signup = async (req, res) => {
+    if (req.body.role === "ADMIN") {
+      res.status(400).json({ message: "You can't sign up as an admin" });
+      return;
+    }
     const existing = await dao.findUserByUsername(req.body.username);
     if (existing) {
       res.status(400).json({ message: "Username taken" });
@@ -42,6 +64,7 @@ export default function UserRoutes(app) {
   };
 
   const findAllUsers = async (req, res) => {
+    if (!requireAdmin(req, res)) return;
     const { role, name } = req.query;
     if (role) {
       const users = await dao.findUsersByRole(role);
@@ -72,24 +95,57 @@ export default function UserRoutes(app) {
   };
 
   const createUser = async (req, res) => {
+    if (!requireAdmin(req, res)) return;
     const user = await dao.createUser(req.body);
     res.json(user);
   };
 
   const updateUser = async (req, res) => {
     const { userId } = req.params;
-    const userUpdates = req.body;
-    await dao.updateUser(userId, userUpdates);
-    const updatedUser = await dao.findUserById(userId);
     const currentUser = req.session["currentUser"];
-    if (currentUser && currentUser._id === userId) {
+    if (!currentUser) {
+      res.sendStatus(401);
+      return;
+    }
+    const isAdmin = currentUser.role === "ADMIN";
+    if (currentUser._id !== userId && !isAdmin) {
+      res.status(403).json({ message: "You can only edit your own profile" });
+      return;
+    }
+    const { role: newRole, ...userUpdates } = req.body;
+    const existing = await dao.findUserById(userId);
+    if (!existing) {
+      res.sendStatus(404);
+      return;
+    }
+    // Only an admin can change someone's role.
+    if (newRole && newRole !== existing.role) {
+      if (!isAdmin) {
+        res.status(403).json({ message: "Only admins can change roles" });
+        return;
+      }
+      await dao.updateUserRole(userId, newRole);
+    }
+    await dao.updateUser(userId, { ...userUpdates, role: newRole ?? existing.role });
+    const updatedUser = await dao.findUserById(userId);
+    if (currentUser._id === userId) {
       req.session["currentUser"] = updatedUser;
     }
     res.json(updatedUser);
   };
 
   const deleteUser = async (req, res) => {
-    const status = await dao.deleteUser(req.params.userId);
+    if (!requireAdmin(req, res)) return;
+    if (req.session["currentUser"]._id === req.params.userId) {
+      res.status(400).json({ message: "You can't delete yourself" });
+      return;
+    }
+    const { userId } = req.params;
+    // Also remove what belongs to them, so nothing points to a missing user.
+    await reviewsDao.deleteReviewsForUser(userId);
+    await shelvesDao.deleteShelvesForUser(userId);
+    await followsDao.deleteFollowsForUser(userId);
+    const status = await dao.deleteUser(userId);
     res.json(status);
   };
 
