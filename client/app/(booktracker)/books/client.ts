@@ -53,6 +53,10 @@ export const findReviewsForUser = async (uid: string) => {
   const response = await axios.get(`${USERS_API}/${uid}/reviews`);
   return response.data;
 };
+export const findReviewsForClaimedBooks = async (uid: string) => {
+  const response = await axiosWithCredentials.get(`${USERS_API}/${uid}/claimed-books/reviews`);
+  return response.data;
+};
 export const updateReview = async (review: {
   _id: string;
   rating?: number;

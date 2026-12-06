@@ -1,7 +1,9 @@
 import ReviewsDao from "./dao";
+import BooksDao from "../Books/dao";
 
 export default function ReviewRoutes(app) {
   const dao = ReviewsDao();
+  const booksDao = BooksDao();
 
   const findReviewsForBook = async (req, res) => {
     const { bookId } = req.params;
@@ -12,6 +14,22 @@ export default function ReviewRoutes(app) {
   const findReviewsForUser = async (req, res) => {
     const { uid } = req.params;
     const reviews = await dao.findReviewsForUser(uid);
+    res.json(reviews);
+  };
+
+  // Reviews of every book this author claimed, newest first.
+  const findReviewsForClaimedBooks = async (req, res) => {
+    let { uid } = req.params;
+    if (uid === "current") {
+      const currentUser = req.session["currentUser"];
+      if (!currentUser) {
+        res.sendStatus(401);
+        return;
+      }
+      uid = currentUser._id;
+    }
+    const books = await booksDao.findBooksClaimedBy(uid);
+    const reviews = await dao.findReviewsForBooks(books.map((book) => book._id));
     res.json(reviews);
   };
 
@@ -79,6 +97,7 @@ export default function ReviewRoutes(app) {
   app.get("/api/books/:bookId/reviews", findReviewsForBook);
   app.post("/api/books/:bookId/reviews", createReviewForBook);
   app.get("/api/users/:uid/reviews", findReviewsForUser);
+  app.get("/api/users/:uid/claimed-books/reviews", findReviewsForClaimedBooks);
   app.put("/api/reviews/:reviewId", updateReview);
   app.delete("/api/reviews/:reviewId", deleteReview);
   app.get("/api/reviews", findLatestReviews);

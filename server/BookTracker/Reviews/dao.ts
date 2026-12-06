@@ -8,6 +8,13 @@ export default function ReviewsDao() {
   function findReviewsForBook(bookId) {
     return model.find({ book: bookId }).populate("user", "-email -phone");
   }
+  function findReviewsForBooks(bookIds) {
+    return model
+      .find({ book: { $in: bookIds } })
+      .sort({ createdAt: -1 })
+      .populate("user", "-email -phone")
+      .populate("book");
+  }
   function findReviewsForUser(userId) {
     return model.find({ user: userId }).populate("book");
   }
@@ -33,7 +40,7 @@ export default function ReviewsDao() {
       .populate("book");
   }
   return {
-    findReviewById, findReviewsForBook, findReviewsForUser,
+    findReviewById, findReviewsForBook, findReviewsForBooks, findReviewsForUser,
     createReview, updateReview, deleteReview,
     findLatestReviews, deleteReviewsForUser,
   };

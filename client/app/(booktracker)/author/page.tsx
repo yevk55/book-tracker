@@ -85,7 +85,7 @@ export default function Author() {
             ))}
           </div>
           <h2 className="mt-8 mb-2 text-xl font-semibold">Reviews of your books</h2>
-          <AuthorReviews books={books} />
+          <AuthorReviews />
         </>
       )}
     </div>

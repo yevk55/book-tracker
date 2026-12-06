@@ -11,20 +11,6 @@ export default function UserRoutes(app) {
   const shelvesDao = ShelvesDao();
   const booksDao = BooksDao();
 
-  // Sends 401 or 403 and returns false unless an admin is logged in.
-  const requireAdmin = (req, res) => {
-    const currentUser = req.session["currentUser"];
-    if (!currentUser) {
-      res.sendStatus(401);
-      return false;
-    }
-    if (currentUser.role !== "ADMIN") {
-      res.status(403).json({ message: "Admins only" });
-      return false;
-    }
-    return true;
-  };
-
   const signup = async (req, res) => {
     if (req.body.role === "ADMIN") {
       res.status(400).json({ message: "You can't sign up as an admin" });
@@ -66,7 +52,15 @@ export default function UserRoutes(app) {
   };
 
   const findAllUsers = async (req, res) => {
-    if (!requireAdmin(req, res)) return;
+    const currentUser = req.session["currentUser"];
+    if (!currentUser) {
+      res.sendStatus(401);
+      return;
+    }
+    if (currentUser.role !== "ADMIN") {
+      res.status(403).json({ message: "Admins only" });
+      return;
+    }
     const { role, name } = req.query;
     if (role) {
       const users = await dao.findUsersByRole(role);
@@ -123,7 +117,15 @@ export default function UserRoutes(app) {
   };
 
   const deleteUser = async (req, res) => {
-    if (!requireAdmin(req, res)) return;
+    const currentUser = req.session["currentUser"];
+    if (!currentUser) {
+      res.sendStatus(401);
+      return;
+    }
+    if (currentUser.role !== "ADMIN") {
+      res.status(403).json({ message: "Admins only" });
+      return;
+    }
     const { userId } = req.params;
     // Also remove what belongs to them, so nothing points to a missing user.
     await reviewsDao.deleteReviewsForUser(userId);
